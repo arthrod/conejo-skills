@@ -11,7 +11,7 @@
   "plugins": [
     {
       "name": "arthrod-skills",
-      "description": "81 skills as one bundle, organized around the Conejo coding-philosophy family. See README.md for the family map.",
+      "description": "80 skills as one bundle, organized around the Conejo coding-philosophy family. See README.md for the family map.",
       "source": "./",
       "strict": false,
       "skills": [
@@ -55,7 +55,6 @@
         "./skills/finishing-a-development-branch",
         "./skills/hono",
         "./skills/i18n-inlang-localization",
-        "./skills/impeccable",
         "./skills/llm-chat-sdks",
         "./skills/major-task",
         "./skills/marimo",
