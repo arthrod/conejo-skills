@@ -86,6 +86,8 @@ Doctrines are authored ONCE and referenced everywhere:
   before pushing, opening a PR, or deciding whether to wait on CI.
 - **Oxlint / oxfmt:** `conejo-code/references/oxlint.md` — read before adding or
   changing TS/JS lint or format config.
+- **UI slop:** `conejo-frontend/refs/prune_slop_required.md` — read before building,
+  changing or reviewing any UI.
 
 ## Stack preference (house tooling)
 
@@ -95,8 +97,8 @@ vitest (not jest) · Astro for sites · cargo-nextest for Rust tests · `mbx set
 cargo runs through mbx (shared, self-pruning build cache — output and target dirs don't
 explode context) · every project has
 a complete README.md with badges, tagged semver releases, and packages published via
-OIDC trusted publishing (npm, PyPI, crates.io) — no long-lived tokens. Canonical list:
-`~/.claude/CLAUDE.md`.
+OIDC trusted publishing (npm, PyPI, crates.io) — no long-lived tokens. This section is
+the canonical list; other skills point here.
 
 ## The loop, at a glance
 
