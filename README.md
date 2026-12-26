@@ -2,7 +2,7 @@
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
-**81 skills** — last sync `2026-11-13`. **v3.3.0**
+**80 skills** — last sync `2026-11-13`. **v3.3.0**
 
 Major restructure: families collapsed (Pi → 2 skills, Pydantic AI → 1 with `references/`,
 Rust → `rust-author` + `rust-review`, Better Auth slimmed, design dials folded into `impeccable`),
@@ -61,6 +61,7 @@ doctrines authored once inside `conejo-code/references/` and route to each other
 | `scripts/install-conejo-hooks.sh` | Opt-in hook installer: idempotently merges two **Claude Code** hooks into a `settings.json` (default `~/.claude/settings.json`, override with `--settings`) — a `PreToolUse(Edit|Write)` cookbook-check and a `Stop` bug-fix-learning hook. Supports `--dry-run`. Does **not** touch git hooks. |
 | `scripts/sync-to-claude.sh` | Mirrors the `conejo-*` skills to `~/.claude/skills` and prunes the 13 folded design skills that now live inside `conejo-frontend/refs/`. Symlink-aware, refuses to delete locally-modified directories, supports `--dry-run` and `--root <path>`. |
 | `scripts/update-skills.sh` | **Default (publish):** refreshes vendored skills from their original upstream remotes (via `scripts/update-vendored.sh`), then copies `./skills/` → `~/.agents/skills/` (overwrite) and symlinks `~/.claude/skills/<name>` → `../../.agents/skills/<name>`. `--reverse` flips direction: `~/.claude/skills/` → `./skills/` (additive, or `--yolo` to wipe). `--skip-vendored` skips the upstream refresh. Step 3b also symlinks every skill into each other agent's skills dir that exists (`~/.pi/agent/skills`, `~/.codex/skills`, `~/.config/crush/skills`, `~/.grok/skills`, `~/.cline/skills`, `~/.gemini/skills`, `~/.config/agents/skills`; override with `AGENT_DIRS="…"`) so pi/codex/crush/grok/cline see the same skills as Claude. `DRY_RUN=1` everywhere. |
+| `scripts/update-installed.sh` | Updates this machine's installed skills: this repo's (`skills update`), plus `impeccable` from its original, without adding its hooks or duplicate helper agents. Replaces local edits. `DRY_RUN=1`. |
 | `scripts/update-vendored.sh` | Per-skill upstream refresh. Reads `scripts/vendored-sources.tsv` and re-fetches each `IDENTICAL`/`MERE-COPY` skill's `SKILL.md` (+ `references/`) from `github.com/<repo>` via `gh api`. Skips `CUSTOMIZED` and `SUPERPOWERS` rows, warns on `LIGHT-EDIT` unless `FORCE=1`. Preserves `<!-- cross-ref -->` and `<!-- conejo -->` blocks. |
 | `scripts/refresh-superpowers.sh` | Whole-directory refresh of the 15 superpowers skills: pulls obra/superpowers into the git-ignored `./superpowers/` clone (`REF=<tag>` to pin), replaces each `skills/<name>/` (scripts, prompts, references and all), re-appends the vendored footer and the skill's `<!-- conejo -->` block. `DRY_RUN=1`; optional skill-name arguments for a subset. |
 
@@ -126,7 +127,7 @@ DRY_RUN=1 ./scripts/refresh-superpowers.sh   # show what a refresh would touch
 | Family | Skills |
 |---|---|
 | **PR / code review workflow** | `conejo-merge`, `conejo-debug`, `conejo`, `code-review`, `receiving-code-review`, `requesting-code-review` |
-| **Design (Stitch-first)** | `impeccable`, `adapt` — plus 13 design/UI skills folded under `conejo-frontend/refs/` (not separately invocable: `layout`, `ui-ux-pro-max`, `ux-design-brief`, `shadcn-parity`, `stitch-design-taste`, `refine-distill-frontend`, `increase-impact-personality-frontend`, `typeset`, `colorize`, `type-mania`, `tanstack-router`, `tanstack-router-best-practices`, `json-render`, `seo-audit`) |
+| **Design (Stitch-first)** | `adapt` — plus `impeccable`, installed from [its original](https://github.com/pbakaus/impeccable) rather than this repo, and 13 design/UI skills folded under `conejo-frontend/refs/` (not separately invocable: `layout`, `ui-ux-pro-max`, `ux-design-brief`, `shadcn-parity`, `stitch-design-taste`, `refine-distill-frontend`, `increase-impact-personality-frontend`, `typeset`, `colorize`, `type-mania`, `tanstack-router`, `tanstack-router-best-practices`, `json-render`, `seo-audit`) |
 | **Pydantic AI** | `pydantic-acp`, `pydantic-ai-agent-builder`, `pydanticai-docs`, `pydantic-ai-common-pitfalls`, `pydantic-ai-testing` |
 | **Better Auth** | `better-auth`, `better-auth-best-practices`, `better-auth-security`, `better-auth-providers`, `better-auth-explain-error`, `better-auth-tauri-setup`, `better-auth-tauri-pitfalls` |
 | **Rust** | `rust-author`, `rust-review` |
@@ -302,10 +303,6 @@ Efficiently develop Hono applications using Hono CLI. Supports documentation sea
 ### `i18n-inlang-localization`
 
 Everything i18n/localization for apps — inlang projects (setup, plugins, validation), translating app messages (machine translation, missing translations, base locale), and the `/translate` slash-command workflow. Trigg…
-
-### `impeccable`
-
-Use when the user wants to design, redesign, shape, critique, audit, polish, clarify, distill, harden, optimize, adapt, animate, colorize, extract, or otherwise improve a frontend interface. Covers websites, landing pag…
 
 ### `llm-chat-sdks`
 
