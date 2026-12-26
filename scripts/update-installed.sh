@@ -48,7 +48,9 @@ finish() {
     [ -f "$agent" ] || continue
     name="$(basename "$agent")"
     if ! grep -qxF "$name" <<<"$before"; then
-      { run mkdir -p "$ASIDE" && run mv -f "$agent" "$ASIDE/$name"; } || status=1
+      if ! { run mkdir -p "$ASIDE" && run mv -f "$agent" "$ASIDE/$name"; }; then
+        [ "$status" != 0 ] || status=1
+      fi
     fi
   done
   if [ "$status" = 0 ]; then
