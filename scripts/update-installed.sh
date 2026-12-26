@@ -39,6 +39,27 @@ cd "$HOME"
 
 before="$(ls "$AGENTS" 2>/dev/null || true)"
 
+# Runs on failure too: a helper left active by a failed run would look like it
+# was already there on the next one, and stay.
+finish() {
+  local status=$? agent name
+  trap - EXIT
+  for agent in "$AGENTS"/impeccable-*.md; do
+    [ -f "$agent" ] || continue
+    name="$(basename "$agent")"
+    if ! grep -qxF "$name" <<<"$before"; then
+      { run mkdir -p "$ASIDE" && run mv -f "$agent" "$ASIDE/$name"; } || status=1
+    fi
+  done
+  if [ "$status" = 0 ]; then
+    echo "Done. Start a new session to load the updates."
+  else
+    echo "Update did not finish (exit $status)." >&2
+  fi
+  exit "$status"
+}
+trap finish EXIT
+
 run pnpm dlx skills update -g -y --source arthrod/conejo-skills
 run pnpm dlx impeccable@latest update -y --global --no-hooks
 
@@ -48,14 +69,3 @@ if [ -f "$HERMES/SKILL.md" ]; then
     run rsync -a --delete "$HERMES/" "$copy/"
   done
 fi
-
-for agent in "$AGENTS"/impeccable-*.md; do
-  [ -f "$agent" ] || continue
-  name="$(basename "$agent")"
-  if ! grep -qxF "$name" <<<"$before"; then
-    run mkdir -p "$ASIDE"
-    run mv -f "$agent" "$ASIDE/$name"
-  fi
-done
-
-echo "Done. Start a new session to load the updates."
