@@ -344,6 +344,6 @@ Refresh with `./scripts/refresh-superpowers.sh` from the conejo-skills repo — 
   stacked PRs to your human partner the first time in a project.
 - **Stack defaults** when the project leaves the how to you: pnpm + vite + vitest +
   oxlint + oxfmt (TS), uv + pyrefly + ruff + pytest (Python), cargo + cargo-nextest
-  (Rust), Astro for sites. Full list in `~/.claude/CLAUDE.md`.
+  (Rust), Astro for sites. Full list: "Stack preference" in [[conejo]].
 
 <!-- conejo:end -->

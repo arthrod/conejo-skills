@@ -89,9 +89,9 @@ Refresh with `./scripts/refresh-superpowers.sh` from the conejo-skills repo — 
   `acceptance-criteria.md`, `stacked-prs-and-ci.md`, `testing-doctrine.md`. The
   superpowers skills below point at them from their own `conejo` blocks; read the
   doctrine when the block says so.
-- **User instructions still win.** `~/.claude/CLAUDE.md` carries Arthur's stack
-  preference (pnpm, uv, pyrefly, oxlint, oxfmt, vite, vitest, astro, cargo-nextest)
-  and the most-important rule: say bluntly when his instruction is wrong, never
-  silently deviate.
+- **User instructions still win.** Arthur's stack preference (pnpm, uv, pyrefly,
+  oxlint, oxfmt, vite, vitest, astro, cargo-nextest) is listed under "Stack
+  preference" in [[conejo]]. The most-important rule: say bluntly when his
+  instruction is wrong, never silently deviate.
 
 <!-- conejo:end -->
