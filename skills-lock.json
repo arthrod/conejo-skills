@@ -1,11 +1,12 @@
 {
-  "version": 1,
   "skills": {
     "impeccable": {
-      "source": "pbakaus/impeccable",
-      "sourceType": "github",
+      "commit": "baf94cc174f06237455ae511b7c0fff5ee38390f",
+      "computedHash": "15cf2d33fb76c6778f85707788206038de0a85d522e0469fd215100c5390c454",
       "skillPath": ".agents/skills/impeccable/SKILL.md",
-      "computedHash": "e07098370ad7fd4605b67d305d8c06623a5c7d7737d2364e30932294ef880ff6"
+      "source": "pbakaus/impeccable",
+      "sourceType": "github"
     }
-  }
+  },
+  "version": 2
 }
