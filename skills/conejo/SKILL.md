@@ -21,7 +21,7 @@ One rabbit, many burrows.
    existing branches with `gh stack init b1 b2 b3` (bottom to top), and let
    `gh stack rebase --no-trunk` rebase every branch onto the one below it in one
    cascade (`--continue`/`--abort` ride through conflicts). Full command set:
-   `conejo-merge/refs/pr-triage.md`.
+   `../conejo-merge/refs/pr-triage.md`.
 4. **Brainstorm before building** anything non-trivial. See [[brainstorming]].
 5. **Debug systematically**, never by guessing. See [[systematic-debugging]] and
    [[conejo-debug]].
@@ -32,7 +32,7 @@ One rabbit, many burrows.
    conclusions. Ladder: `pi` (scoped models via `pi-help`; favor the best Chinese
    models — `zai/glm-5.3`, `minimax/MiniMax-M3`) → `crush` → `codex` → `grok` →
    `cline` → `octo` → subagents. How to list and select each tool's models, and the
-   headless command per tool: `conejo-code/references/agent-dispatch.md` (the Warren
+   headless command per tool: `../conejo-code/references/agent-dispatch.md` (the Warren
    Protocol).
 8. **Different corpus, different eyes — STRICT.** Every review (spec, plan, code, PR
    comment verification, debugging hypotheses) comes from a model that is NOT the
@@ -48,18 +48,18 @@ One rabbit, many burrows.
     reply is still missing at 10m THEN stop waiting: proceed on best efforts with what
     you have, keep going diligently and calmly, and leave a short note that you
     proceeded without the reply. Never block the plan forever on a silent agent.
-    Canonical detail: `conejo-code/references/agent-dispatch.md`.
+    Canonical detail: `../conejo-code/references/agent-dispatch.md`.
 11. **Acceptance criteria on every plan task — ALWAYS, no exceptions — each with an
     independent measurer.** A criterion is an observable behavior plus the command,
     probe, click-flow, diff or metric that proves it from outside the code; reading
     the diff is review, not measurement. Measurers go red before and green after, the
     reviewer runs them, the ledger records their output.
-    `conejo-code/references/acceptance-criteria.md`.
+    `../conejo-code/references/acceptance-criteria.md`.
 12. **Wait for CI/CD only on the LAST task.** Middle of a plan: commit, `gh stack
     push`, next task — no polling of Actions or bots. Last task: wait (10-minute cap),
     then handle every PR comment one by one. If the runners never start (billing),
     local suite + measurers are the evidence.
-    `conejo-code/references/stacked-prs-and-ci.md`.
+    `../conejo-code/references/stacked-prs-and-ci.md`.
 13. **Every PR interaction is one comment at a time.** Own verdict, own reply, ledger
     reconciles. Without exception — that is how hidden gems survive. [[conejo-merge]].
 
@@ -75,18 +75,18 @@ One rabbit, many burrows.
 
 Doctrines are authored ONCE and referenced everywhere:
 
-- **Testing doctrine:** `conejo-code/references/testing-doctrine.md` — read before
+- **Testing doctrine:** `../conejo-code/references/testing-doctrine.md` — read before
   writing any test. conejo-frontend adds the UI superset.
-- **Agent dispatch (Warren Protocol):** `conejo-code/references/agent-dispatch.md` —
+- **Agent dispatch (Warren Protocol):** `../conejo-code/references/agent-dispatch.md` —
   read before dispatching any agent; it lists how to see and pick each tool's models.
 - **Acceptance criteria / independent measurers:**
-  `conejo-code/references/acceptance-criteria.md` — read before writing or executing
+  `../conejo-code/references/acceptance-criteria.md` — read before writing or executing
   any plan task.
-- **Stacked PRs and CI/CD:** `conejo-code/references/stacked-prs-and-ci.md` — read
+- **Stacked PRs and CI/CD:** `../conejo-code/references/stacked-prs-and-ci.md` — read
   before pushing, opening a PR, or deciding whether to wait on CI.
-- **Oxlint / oxfmt:** `conejo-code/references/oxlint.md` — read before adding or
+- **Oxlint / oxfmt:** `../conejo-code/references/oxlint.md` — read before adding or
   changing TS/JS lint or format config.
-- **UI slop:** `conejo-frontend/refs/prune_slop_required.md` — read before building,
+- **UI slop:** `../conejo-frontend/refs/prune_slop_required.md` — read before building,
   changing or reviewing any UI.
 
 ## Stack preference (house tooling)
