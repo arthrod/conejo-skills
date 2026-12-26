@@ -92,8 +92,9 @@ Doctrines are authored ONCE and referenced everywhere:
 ## Stack preference (house tooling)
 
 pnpm (never npm/bun/yarn) · uv (never pip/poetry) · pyrefly for Python types · ruff
-for Python lint/format · oxlint + oxfmt for TS/JS (not biome/eslint/prettier) · vite +
-vitest (not jest) · Astro for sites · cargo-nextest for Rust tests · `mbx setup` once so plain
+for Python lint/format · pytest · oxlint + oxfmt for TS/JS (not biome/eslint/prettier) · vite +
+vitest (not jest, not `bun test`) · vite-plus (`vp`) where it is set up · ESM only ·
+Astro for sites · cargo-nextest for Rust tests · clippy for Rust lint · `mbx setup` once so plain
 cargo runs through mbx (shared, self-pruning build cache — output and target dirs don't
 explode context) · every project has
 a complete README.md with badges, tagged semver releases, and packages published via
