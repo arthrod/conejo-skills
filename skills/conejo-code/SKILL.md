@@ -168,6 +168,7 @@ measurer that goes RED before and GREEN after, run by you and by the reviewer:
 - Coding standards: `references/coding-standards.md` (+ `-api-design.md`, `-testing.md`).
 - Oxlint and oxfmt (plugins, typechecker, Astro, Workers): `references/oxlint.md`.
 - Dependency hygiene (pnpm): `references/deps-check.md`.
+- UI slop (read before touching any UI): `../conejo-frontend/refs/prune_slop_required.md`.
 - Capture bug-fix learnings: `references/bug-fix-learning.md`.
 - Strengthen tests after green: `references/auto-improve-tests.md`.
 - Optional auto-trigger hooks: `hooks/` — install with `scripts/install-conejo-hooks.sh`.
@@ -184,7 +185,7 @@ confidence:
 - IF a multi-assumptions family needs closing → `references/zanahoria-decisions`
   (extract the load-bearing assumption, name a winner, capture an ADR, close the losers).
 
-## Tooling (house stack — canonical list in `~/.claude/CLAUDE.md`)
+## Tooling (house stack — canonical list: "Stack preference" in [[conejo]])
 
 pnpm (not npm, not bun, not yarn) · vite + vitest (not jest, not `bun test`) · oxlint +
 oxfmt (not biome/eslint/prettier; how: `references/oxlint.md`) · vite-plus (`vp`) where it is set up · ESM only ·

@@ -42,6 +42,7 @@ the user can see THEN run this loop before calling it done:
 3. **Critique — adversarial, ideally other-corpus.** Judge the screenshots against the
    reference bar: `refs/frontend-design` (taste), `refs/ui-ux-pro-max` (UX rules),
    `refs/typeset` (typography), `refs/colorize` (color), `refs/layout` (layout).
+   Then run the checklist in `refs/prune_slop_required.md` (LLM UI smells) — required.
    Better: dispatch a DIFFERENT-corpus agent
    (`../conejo-code/references/agent-dispatch.md`) with the screenshot and the prompt:
    "Critique this UI. List concrete violations — spacing, hierarchy, contrast,
@@ -55,6 +56,7 @@ the user can see THEN run this loop before calling it done:
 
 - **Design taste & critique:** `refs/frontend-design`, `refs/refine-distill-frontend`,
   `refs/ui-ux-pro-max`, `refs/increase-impact-personality-frontend`, `refs/stitch-design-taste`
+- **UI slop (required):** `refs/prune_slop_required.md` — read before building or changing UI
 - **Typography:** `refs/typeset`, `refs/type-mania`
 - **Color:** `refs/colorize`
 - **UX planning:** `refs/ux-design-brief`

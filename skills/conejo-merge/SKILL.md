@@ -379,4 +379,5 @@ Hunt → Burrow → Interrogate → TDD Implement. Lives in [[conejo-debug]] Pha
 - `refs/coderabbit-engine.md` — the CodeRabbit CLI local-review engine (install, auth, flags, severity triage).
 - `refs/autofix.md` — fetch + apply CodeRabbit PR comments interactively or in batch.
 - `refs/pr-triage.md` — bulk PR/branch triage, mix-and-match integration, the `gh stack` stacked-PR workflow (init/rebase/push/submit/merge), and stacked-PR merge order (and how not to orphan a stack).
+- `../conejo-frontend/refs/prune_slop_required.md` — UI slop smells and checklist; read when a PR or comment touches UI.
 - `refs/proud-zanahoria` — the contrarian carrot. 🥕
